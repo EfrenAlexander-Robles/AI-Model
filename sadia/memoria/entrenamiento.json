@@ -1,0 +1,14 @@
+[
+  {
+    "frase": "abre el navegador",
+    "intencion": "abrir_aplicacion",
+    "respuesta": "Abriendo navegador...",
+    "accion": "chrome"
+  },
+  {
+    "frase": "cómo estás",
+    "intencion": "estado_asistente",
+    "respuesta": "Estoy funcionando correctamente, gracias por preguntar.",
+    "accion": ""
+  }
+]
