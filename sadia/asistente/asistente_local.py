@@ -5,6 +5,7 @@ import pyttsx3
 import speech_recognition as sr
 import time
 import json
+from pathlib import Path
 from aplicaciones.app_manager import AppManager
 from interprete.ollama_cliente import analizar_intencion, obtener_respuesta_logica
 
@@ -20,8 +21,9 @@ class AsistenteLocal:
         self.entrenamiento = self.cargar_entrenamiento()
 
     def cargar_entrenamiento(self):
+        ruta = Path(__file__).resolve().parent.parent / "memoria" / "entrenamiento.json"
         try:
-            with open("asistente/entrenamiento.json", "r", encoding="utf-8") as f:
+            with open(ruta, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
             print(f"[!] Error al cargar entrenamiento: {e}")
