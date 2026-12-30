@@ -2,9 +2,14 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import json
+from pathlib import Path
 
 app = Flask(__name__)
 CORS(app)
+
+RUTA_ENTRENAMIENTO = (
+    Path(__file__).resolve().parent.parent / "memoria" / "entrenamiento.json"
+)
 
 @app.route("/comando", methods=["POST"])
 def procesar_comando():
@@ -13,7 +18,7 @@ def procesar_comando():
 
     # Carga del entrenamiento
     try:
-        with open("asistente/entrenamiento.json", "r", encoding="utf-8") as f:
+        with open(RUTA_ENTRENAMIENTO, "r", encoding="utf-8") as f:
             entrenamientos = json.load(f)
     except FileNotFoundError:
         entrenamientos = []
@@ -31,7 +36,7 @@ def procesar_comando():
 def entrenar():
     datos = request.json
     try:
-        with open("asistente/entrenamiento.json", "r+", encoding="utf-8") as f:
+        with open(RUTA_ENTRENAMIENTO, "r+", encoding="utf-8") as f:
             contenido = json.load(f)
             contenido.append(datos)
             f.seek(0)
